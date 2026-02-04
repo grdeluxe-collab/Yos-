@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yosé!? - Comparte Tus Habilidades</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #c1121f;
+            --secondary: #f4a261;
+            --dark: #1d3557;
+            --light: #f1faee;
+            --white: #ffffff;
+            --danger: #e63946;
+            --success: #2a9d8f;
+            --accent: #457b9d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .skill-content {
+            padding: 1.5rem;
+        }
+
+        .skill-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .skill-author {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-category {
+            display: inline-block;
+            background: var(--light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Video Container */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-link-display {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        /* Navigation Menu */
+        .category-nav {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .category-item {
+            position: relative;
+        }
+
+        .category-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--light);
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .subcategory-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            min-width: 200px;
+            z-index: 100;
+            padding: 0.5rem;
+        }
+
+        .category-item:hover .subcategory-menu {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subcategory-item {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            transition: background 0.2s;
+        }
+
+        .subcategory-item:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        /* Admin Panel */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .admin-table th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .admin-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlide 0.3s;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 3000;
+            animation: slideIn 0.3s;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .category-list {
+                flex-direction: column;
+            }
+
+            .subcategory-menu {
+                position: static;
+                display: none;
+                box-shadow: none;
+                margin-top: 0.5rem;
+                padding-left: 1rem;
+            }
+
+            .category-item.active .subcategory-menu {
+                display: block;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6b7280;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6b7280;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        .brand-highlight {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo" onclick="showSection('home')">
+                <span>🛠️</span>
+                <span>Yosé<span>!?</span></span>
+            </a>
+            <div class="nav-links">
+                <a onclick="showSection('explore')">Explorar</a>
+                <a onclick="showSection('my-profile')" id="nav-profile" style="display:none">Mi Perfil</a>
+                <a onclick="showSection('admin')" id="nav-admin" style="display:none">Admin</a>
+                <button class="btn btn-primary" id="btn-login" onclick="showSection('auth')">Iniciar Sesión</button>
+                <button class="btn btn-danger" id="btn-logout" onclick="logout()" style="display:none">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Yosé!? <span>Comparte Tus Habilidades</span></h1>
+                <p>Únete a nuestra comunidad de artesanos, reconstruyentes y creadores. Muestra tu trabajo mediante videos alojados en la nube.</p>
+                <button class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;" onclick="showSection('auth')">
+                    Comenzar Ahora
+                </button>
+            </div>
+
+            <div class="grid" id="featured-skills">
+                <!-- Featured skills will be loaded here -->
+            </div>
+        </section>
+
+        <!-- AUTH SECTION -->
+        <section id="auth" class="section">
+            <div style="max-width: 500px; margin: 0 auto;">
+                <div class="card">
+                    <div class="tabs">
+                        <button class="tab active" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+                        <button class="tab" onclick="switchAuthTab('register')">Registro</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div id="login-form" class="tab-content active">
+                        <form onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-control" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Contraseña</label>
+                                <input type="password" class="form-control" id="login-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%">Iniciar Sesión</button>
+                        </form>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="register-form" class="tab-content">
+                        <form onsubmit="handleRegister(event)">
+                            <div class="form-group">
+                                <label>Nombre Completo</label>
+                                <input type="text" class="form-control" id="reg-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-control" id="reg-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Contraseña</label>
+                                <input type="password" class="form-control" id="reg-password" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label>Categoría Principal</label>
+                                <select class="form-control" id="reg-category" required>
+                                    <option value="">Selecciona una categoría</option>
+                                    <option value="reconstruccion">Reconstrucción</option>
+                                    <option value="herreria">Herrería</option>
+                                    <option value="carpinteria">Carpintería</option>
+                                    <option value="zapateria">Zapatería</option>
+                                    <option value="costura">Costura</option>
+                                    <option value="construccion">Construcción</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%">Solicitar Registro</button>
+                            <p style="margin-top: 1rem; font-size: 0.9rem; color: #6b7280; text-align: center;">
+                                * Tu cuenta será revisada por el administrador antes de ser activada.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPLORE SECTION -->
+        <section id="explore" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Explorar Habilidades</h2>
+                    <p>Descubre trabajos increíbles de nuestra comunidad</p>
+                </div>
+                
+                <div class="category-nav">
+                    <ul class="category-list">
+                        <li class="category-item">
+                            <button class="category-btn active" onclick="filterByCategory('all')">
+                                Todos
+                            </button>
+                        </li>
+                        <li class="category-item">
+                            <button class="category-btn" onclick="filterByCategory('reconstruccion')">
+                                Reconstrucción ▼
+                            </button>
+                            <div class="subcategory-menu">
+                                <div class="subcategory-item" onclick="filterBySubcategory('reconstruccion', 'vehiculos')">Vehículos</div>
+                                <div class="subcategory-item" onclick="filterBySubcategory('reconstruccion', 'muebles')">Muebles</div>
+                                <div class="subcategory-item" onclick="filterBySubcategory('reconstruccion', 'herramientas')">Herramientas</div>
+                                <div class="subcategory-item" onclick="filterBySubcategory('reconstruccion', 'otros')">Otros</div>
+                            </div>
+                        </li>
+                        <li class="category-item">
+                            <button class="category-btn" onclick="filterByCategory('herreria')">Herrería</button>
+                        </li>
+                        <li class="category-item">
+                            <button class="category-btn" onclick="filterByCategory('carpinteria')">Carpintería</button>
+                        </li>
+                        <li class="category-item">
+                            <button class="category-btn" onclick="filterByCategory('zapateria')">Zapatería</button>
+                        </li>
+                        <li class="category-item">
+                            <button class="category-btn" onclick="filterByCategory('costura')">Costura</button>
+                        </li>
+                        <li class="category-item">
+                            <button class="category-btn" onclick="filterByCategory('construccion')">Construcción</button>
+                        </li>
+                        <li class="category-item">
+                            <button class="category-btn" onclick="filterByCategory('otros')">Otros</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="skills-grid" class="grid">
+                    <!-- Skills will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- MY PROFILE SECTION -->
+        <section id="my-profile" class="section">
+            <div class="grid" style="grid-template-columns: 1fr 2fr;">
+                <!-- Profile Info -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Mi Perfil</h2>
+                    </div>
+                    <div id="profile-info">
+                        <!-- Profile info loaded here -->
+                    </div>
+                </div>
+
+                <!-- My Works -->
+                <div>
+                    <div class="card">
+                        <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <h2 class="card-title">Mis Trabajos</h2>
+                                <p>Gestiona tus proyectos y videos</p>
+                            </div>
+                            <button class="btn btn-success" onclick="openAddWorkModal()">+ Nuevo Trabajo</button>
+                        </div>
+                        <div id="my-works-list">
+                            <!-- User works loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN SECTION -->
+        <section id="admin" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Panel de Administración</h2>
+                    <p>Gestión de usuarios y aprobaciones</p>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="switchAdminTab('users')">Usuarios Pendientes</button>
+                    <button class="tab" onclick="switchAdminTab('works')">Trabajos Pendientes</button>
+                    <button class="tab" onclick="switchAdminTab('all-users')">Todos los Usuarios</button>
+                </div>
+
+                <div id="admin-users" class="tab-content active">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Categoría</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pending-users-table">
+                            <!-- Pending users loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="admin-works" class="tab-content">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Categoría</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pending-works-table">
+                            <!-- Pending works loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="admin-all-users" class="tab-content">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-users-table">
+                            <!-- All users loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 <span class="brand-highlight">Yosé!?</span> - Todos los derechos reservados.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Compartiendo habilidades, conectando talentos.</p>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- Add Work Modal -->
+    <div id="add-work-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('add-work-modal')">&times;</button>
+            <h2 style="margin-bottom: 1.5rem;">Agregar Nuevo Trabajo</h2>
+            <form onsubmit="handleAddWork(event)">
+                <div class="form-group">
+                    <label>Título del Proyecto</label>
+                    <input type="text" class="form-control" id="work-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea class="form-control" id="work-description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select class="form-control" id="work-category" onchange="updateSubcategories()" required>
+                        <option value="">Selecciona categoría</option>
+                        <option value="reconstruccion">Reconstrucción</option>
+                        <option value="herreria">Herrería</option>
+                        <option value="carpinteria">Carpintería</option>
+                        <option value="zapateria">Zapatería</option>
+                        <option value="costura">Costura</option>
+                        <option value="construccion">Construcción</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group" id="subcategory-group" style="display:none;">
+                    <label>Subcategoría (solo para Reconstrucción)</label>
+                    <select class="form-control" id="work-subcategory">
+                        <option value="">Selecciona subcategoría</option>
+                        <option value="vehiculos">Vehículos</option>
+                        <option value="muebles">Muebles</option>
+                        <option value="herramientas">Herramientas</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>URL del Video (YouTube, Vimeo, Google Drive, etc.)</label>
+                    <input type="url" class="form-control" id="work-video-url" placeholder="https://..." required>
+                    <small style="color: #6b7280; margin-top: 0.5rem; display: block;">
+                        Solo se mostrará el enlace embebido. El video no se almacena en nuestros servidores.
+                    </small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%">Enviar para Aprobación</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Work Modal -->
+    <div id="view-work-modal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <button class="modal-close" onclick="closeModal('view-work-modal')">&times;</button>
+            <div id="work-detail-content">
+                <!-- Work details loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-icon"></span>
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        // DATA STORAGE (Simulating backend with localStorage)
+        const Storage = {
+            getUsers: () => JSON.parse(localStorage.getItem('yose_users') || '[]'),
+            setUsers: (users) => localStorage.setItem('yose_users', JSON.stringify(users)),
+            getWorks: () => JSON.parse(localStorage.getItem('yose_works') || '[]'),
+            setWorks: (works) => localStorage.setItem('yose_works', JSON.stringify(works)),
+            getCurrentUser: () => JSON.parse(localStorage.getItem('yose_current_user') || 'null'),
+            setCurrentUser: (user) => localStorage.setItem('yose_current_user', JSON.stringify(user))
+        };
+
+        // Initialize default admin if not exists
+        function initAdmin() {
+            const users = Storage.getUsers();
+            if (!users.find(u => u.email === 'admin@yose.com')) {
+                users.push({
+                    id: 'admin-1',
+                    name: 'Administrador',
+                    email: 'admin@yose.com',
+                    password: 'admin123',
+                    role: 'admin',
+                    status: 'active',
+                    category: 'admin',
+                    createdAt: new Date().toISOString()
+                });
+                Storage.setUsers(users);
+            }
+        }
+
+        // STATE
+        let currentUser = Storage.getCurrentUser();
+        let currentFilter = { category: 'all', subcategory: null };
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            initAdmin();
+            updateUI();
+            loadFeaturedSkills();
+            
+            if (document.getElementById('explore').classList.contains('active')) {
+                loadSkills();
+            }
+        });
+
+        // NAVIGATION
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Load section specific data
+            if (sectionId === 'explore') loadSkills();
+            if (sectionId === 'my-profile' && currentUser) loadMyProfile();
+            if (sectionId === 'admin' && currentUser?.role === 'admin') loadAdminData();
+            
+            window.scrollTo(0, 0);
+        }
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll('#auth .tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#auth .tab-content').forEach(t => t.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + '-form').classList.add('active');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('#admin .tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#admin .tab-content').forEach(t => t.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById('admin-' + tab).classList.add('active');
+        }
+
+        // AUTHENTICATION
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const users = Storage.getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                showToast('error', 'Credenciales incorrectas');
+                return;
+            }
+            
+            if (user.status === 'pending') {
+                showToast('error', 'Tu cuenta está pendiente de aprobación');
+                return;
+            }
+            
+            if (user.status === 'rejected') {
+                showToast('error', 'Tu cuenta ha sido rechazada');
+                return;
+            }
+            
+            currentUser = user;
+            Storage.setCurrentUser(user);
+            updateUI();
+            showToast('success', '¡Bienvenido a Yosé!?, ' + user.name);
+            showSection('home');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const users = Storage.getUsers();
+            
+            const newUser = {
+                id: 'user-' + Date.now(),
+                name: document.getElementById('reg-name').value,
+                email: document.getElementById('reg-email').value,
+                password: document.getElementById('reg-password').value,
+                category: document.getElementById('reg-category').value,
+                role: 'user',
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            if (users.find(u => u.email === newUser.email)) {
+                showToast('error', 'Este email ya está registrado');
+                return;
+            }
+            
+            users.push(newUser);
+            Storage.setUsers(users);
+            
+            showToast('success', 'Registro enviado. Espera aprobación del administrador.');
+            switchAuthTab('login');
+            e.target.reset();
+        }
+
+        function logout() {
+            currentUser = null;
+            Storage.setCurrentUser(null);
+            updateUI();
+            showToast('success', 'Sesión cerrada');
+            showSection('home');
+        }
+
+        function updateUI() {
+            const btnLogin = document.getElementById('btn-login');
+            const btnLogout = document.getElementById('btn-logout');
+            const navProfile = document.getElementById('nav-profile');
+            const navAdmin = document.getElementById('nav-admin');
+            
+            if (currentUser) {
+                btnLogin.style.display = 'none';
+                btnLogout.style.display = 'block';
+                navProfile.style.display = 'block';
+                navAdmin.style.display = currentUser.role === 'admin' ? 'block' : 'none';
+            } else {
+                btnLogin.style.display = 'block';
+                btnLogout.style.display = 'none';
+                navProfile.style.display = 'none';
+                navAdmin.style.display = 'none';
+            }
+        }
+
+        // SKILLS / WORKS MANAGEMENT
+        function loadFeaturedSkills() {
+            const works = Storage.getWorks().filter(w => w.status === 'approved').slice(0, 6);
+            const container = document.getElementById('featured-skills');
+            
+            if (works.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">📹</div>
+                        <h3>No hay trabajos destacados aún</h3>
+                        <p>Sé el primero en compartir tu trabajo en Yosé!?</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = works.map(work => createSkillCard(work)).join('');
+        }
+
+        function loadSkills() {
+            const works = Storage.getWorks().filter(w => {
+                if (w.status !== 'approved') return false;
+                if (currentFilter.category === 'all') return true;
+                if (w.category !== currentFilter.category) return false;
+                if (currentFilter.subcategory && w.subcategory !== currentFilter.subcategory) return false;
+                return true;
+            });
+            
+            const container = document.getElementById('skills-grid');
+            
+            if (works.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3>No se encontraron trabajos</h3>
+                        <p>Prueba con otra categoría</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = works.map(work => createSkillCard(work)).join('');
+        }
+
+        function createSkillCard(work) {
+            const users = Storage.getUsers();
+            const author = users.find(u => u.id === work.userId);
+            const categoryLabels = {
+                reconstruccion: 'Reconstrucción',
+                herreria: 'Herrería',
+                carpinteria: 'Carpintería',
+                zapateria: 'Zapatería',
+                costura: 'Costura',
+                construccion: 'Construcción',
+                otros: 'Otros'
+            };
+            
+            return `
+                <div class="skill-card" onclick="viewWork('${work.id}')">
+                    <div class="skill-image">
+                        ▶️
+                    </div>
+                    <div class="skill-content">
+                        <h3 class="skill-title">${work.title}</h3>
+                        <p class="skill-author">por ${author ? author.name : 'Usuario'}</p>
+                        <span class="skill-category">${categoryLabels[work.category] || work.category}</span>
+                        ${work.subcategory ? `<span class="skill-category" style="margin-left:0.5rem;">${work.subcategory}</span>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterByCategory(category) {
+            currentFilter = { category, subcategory: null };
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            loadSkills();
+        }
+
+        function filterBySubcategory(category, subcategory) {
+            currentFilter = { category, subcategory };
+            event.stopPropagation();
+            loadSkills();
+        }
+
+        // PROFILE FUNCTIONS
+        function loadMyProfile() {
+            if (!currentUser) return;
+            
+            const users = Storage.getUsers();
+            const user = users.find(u => u.id === currentUser.id);
+            const works = Storage.getWorks().filter(w => w.userId === currentUser.id);
+            
+            document.getElementById('profile-info').innerHTML = `
+                <div style="text-align:center; margin-bottom:2rem;">
+                    <div style="width:100px; height:100px; background:linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); 
+                                border-radius:50%; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center;
+                                color:white; font-size:2.5rem; font-weight:bold;">
+                        ${user.name.charAt(0).toUpperCase()}
+                    </div>
+                    <h3>${user.name}</h3>
+                    <p style="color:#6b7280;">${user.email}</p>
+                    <span class="skill-category" style="margin-top:0.5rem; display:inline-block;">
+                        ${user.category}
+                    </span>
+                </div>
+                <div style="border-top:1px solid #e5e7eb; padding-top:1rem;">
+                    <p><strong>Trabajos publicados:</strong> ${works.filter(w => w.status === 'approved').length}</p>
+                    <p><strong>En revisión:</strong> ${works.filter(w => w.status === 'pending').length}</p>
+                    <p><strong>Miembro desde:</strong> ${new Date(user.createdAt).toLocaleDateString()}</p>
+                </div>
+            `;
+            
+            const worksContainer = document.getElementById('my-works-list');
+            if (works.length === 0) {
+                worksContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🎥</div>
+                        <h3>No tienes trabajos aún</h3>
+                        <p>Agrega tu primer proyecto para mostrar tus habilidades</p>
+                    </div>
+                `;
+            } else {
+                worksContainer.innerHTML = works.map(work => `
+                    <div style="border:1px solid #e5e7eb; border-radius:0.5rem; padding:1rem; margin-bottom:1rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:start;">
+                            <div>
+                                <h4>${work.title}</h4>
+                                <p style="color:#6b7280; font-size:0.9rem;">${work.description.substring(0, 100)}...</p>
+                                <span class="status-badge status-${work.status}">
+                                    ${work.status === 'pending' ? 'Pendiente' : work.status === 'approved' ? 'Aprobado' : 'Rechazado'}
+                                </span>
+                            </div>
+                            <button class="btn btn-danger" onclick="deleteWork('${work.id}')" style="padding:0.25rem 0.75rem; font-size:0.875rem;">
+                                Eliminar
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openAddWorkModal() {
+            document.getElementById('add-work-modal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function updateSubcategories() {
+            const category = document.getElementById('work-category').value;
+            const subGroup = document.getElementById('subcategory-group');
+            subGroup.style.display = category === 'reconstruccion' ? 'block' : 'none';
+        }
+
+        function handleAddWork(e) {
+            e.preventDefault();
+            
+            const work = {
+                id: 'work-' + Date.now(),
+                userId: currentUser.id,
+                title: document.getElementById('work-title').value,
+                description: document.getElementById('work-description').value,
+                category: document.getElementById('work-category').value,
+                subcategory: document.getElementById('work-subcategory').value || null,
+                videoUrl: document.getElementById('work-video-url').value,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            const works = Storage.getWorks();
+            works.push(work);
+            Storage.setWorks(works);
+            
+            closeModal('add-work-modal');
+            showToast('success', 'Trabajo enviado para aprobación');
+            e.target.reset();
+            loadMyProfile();
+        }
+
+        function deleteWork(workId) {
+            if (!confirm('¿Estás seguro de eliminar este trabajo?')) return;
+            
+            let works = Storage.getWorks();
+            works = works.filter(w => w.id !== workId);
+            Storage.setWorks(works);
+            
+            showToast('success', 'Trabajo eliminado');
+            loadMyProfile();
+        }
+
+        function viewWork(workId) {
+            const work = Storage.getWorks().find(w => w.id === workId);
+            if (!work) return;
+            
+            const users = Storage.getUsers();
+            const author = users.find(u => u.id === work.userId);
+            
+            // Convert various video URLs to embed format
+            let embedUrl = work.videoUrl;
+            if (work.videoUrl.includes('youtube.com') || work.videoUrl.includes('youtu.be')) {
+                const videoId = work.videoUrl.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+                if (videoId) embedUrl = `https://www.youtube.com/embed/${videoId[1]}`;
+            } else if (work.videoUrl.includes('vimeo.com')) {
+                const videoId = work.videoUrl.match(/vimeo\.com\/(\d+)/);
+                if (videoId) embedUrl = `https://player.vimeo.com/video/${videoId[1]}`;
+            } else if (work.videoUrl.includes('drive.google.com')) {
+                const fileId = work.videoUrl.match(/[-\w]{25,}/);
+                if (fileId) embedUrl = `https://drive.google.com/file/d/${fileId[0]}/preview`;
+            }
+            
+            document.getElementById('work-detail-content').innerHTML = `
+                <h2 style="margin-bottom:1rem;">${work.title}</h2>
+                <p style="color:#6b7280; margin-bottom:1.5rem;">
+                    por <strong>${author ? author.name : 'Usuario'}</strong> | 
+                    ${new Date(work.createdAt).toLocaleDateString()}
+                </p>
+                
+                <div class="video-wrapper">
+                    <iframe src="${embedUrl}" allowfullscreen></iframe>
+                </div>
+                
+                <div class="video-link-display">
+                    <strong>URL Original:</strong><br>
+                    ${work.videoUrl}
+                </div>
+                
+                <div style="margin-top:2rem;">
+                    <h3 style="margin-bottom:0.5rem;">Descripción</h3>
+                    <p style="line-height:1.6;">${work.description}</p>
+                </div>
+                
+                <div style="margin-top:1.5rem;">
+                    <span class="skill-category">${work.category}</span>
+                    ${work.subcategory ? `<span class="skill-category" style="margin-left:0.5rem;">${work.subcategory}</span>` : ''}
+                </div>
+            `;
+            
+            document.getElementById('view-work-modal').classList.add('active');
+        }
+
+        // ADMIN FUNCTIONS
+        function loadAdminData() {
+            const users = Storage.getUsers();
+            const works = Storage.getWorks();
+            
+            // Pending Users
+            const pendingUsers = users.filter(u => u.status === 'pending' && u.role !== 'admin');
+            const pendingUsersTable = document.getElementById('pending-users-table');
+            
+            if (pendingUsers.length === 0) {
+                pendingUsersTable.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem;">No hay usuarios pendientes</td></tr>';
+            } else {
+                pendingUsersTable.innerHTML = pendingUsers.map(user => `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.category}</td>
+                        <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn btn-success" onclick="approveUser('${user.id}')" style="padding:0.25rem 0.75rem; margin-right:0.5rem;">Aprobar</button>
+                            <button class="btn btn-danger" onclick="rejectUser('${user.id}')" style="padding:0.25rem 0.75rem;">Rechazar</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            
+            // Pending Works
+            const pendingWorks = works.filter(w => w.status === 'pending');
+            const pendingWorksTable = document.getElementById('pending-works-table');
+            
+            if (pendingWorks.length === 0) {
+                pendingWorksTable.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem;">No hay trabajos pendientes</td></tr>';
+            } else {
+                pendingWorksTable.innerHTML = pendingWorks.map(work => {
+                    const author = users.find(u => u.id === work.userId);
+                    return `
+                        <tr>
+                            <td>${work.title}</td>
+                            <td>${author ? author.name : 'Desconocido'}</td>
+                            <td>${work.category} ${work.subcategory ? '- ' + work.subcategory : ''}</td>
+                            <td>${new Date(work.createdAt).toLocaleDateString()}</td>
+                            <td>
+                                <button class="btn btn-success" onclick="approveWork('${work.id}')" style="padding:0.25rem 0.75rem; margin-right:0.5rem;">Aprobar</button>
+                                <button class="btn btn-danger" onclick="rejectWork('${work.id}')" style="padding:0.25rem 0.75rem;">Rechazar</button>
+                                <button class="btn btn-primary" onclick="viewWork('${work.id}')" style="padding:0.25rem 0.75rem; margin-left:0.5rem;">Ver</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            
+            // All Users
+            const allUsersTable = document.getElementById('all-users-table');
+            allUsersTable.innerHTML = users.filter(u => u.role !== 'admin').map(user => `
+                <tr>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td><span class="status-badge status-${user.status}">${user.status}</span></td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteUser('${user.id}')" style="padding:0.25rem 0.75rem;">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function approveUser(userId) {
+            let users = Storage.getUsers();
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.status = 'active';
+                Storage.setUsers(users);
+                showToast('success', 'Usuario aprobado');
+                loadAdminData();
+            }
+        }
+
+        function rejectUser(userId) {
+            let users = Storage.getUsers();
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.status = 'rejected';
+                Storage.setUsers(users);
+                showToast('success', 'Usuario rechazado');
+                loadAdminData();
+            }
+        }
+
+        function approveWork(workId) {
+            let works = Storage.getWorks();
+            const work = works.find(w => w.id === workId);
+            if (work) {
+                work.status = 'approved';
+                Storage.setWorks(works);
+                showToast('success', 'Trabajo aprobado');
+                loadAdminData();
+                loadFeaturedSkills();
+            }
+        }
+
+        function rejectWork(workId) {
+            let works = Storage.getWorks();
+            const work = works.find(w => w.id === workId);
+            if (work) {
+                work.status = 'rejected';
+                Storage.setWorks(works);
+                showToast('success', 'Trabajo rechazado');
+                loadAdminData();
+            }
+        }
+
+        function deleteUser(userId) {
+            if (!confirm('¿Eliminar este usuario permanentemente?')) return;
+            
+            let users = Storage.getUsers();
+            users = users.filter(u => u.id !== userId);
+            Storage.setUsers(users);
+            
+            // Also delete their works
+            let works = Storage.getWorks();
+            works = works.filter(w => w.userId !== userId);
+            Storage.setWorks(works);
+            
+            showToast('success', 'Usuario eliminado');
+            loadAdminData();
+            loadFeaturedSkills();
+        }
+
+        // UTILITIES
+        function showToast(type, message) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-message');
+            
+            toast.className = 'toast show ' + type;
+            icon.textContent = type === 'success' ? '✓' : '✕';
+            msg.textContent = message;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
